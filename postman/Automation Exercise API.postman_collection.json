@@ -1,0 +1,386 @@
+{
+  "info": {
+    "_postman_id": "bec96b33-79d5-4b37-be13-5a4366f0eb50",
+    "name": "Automation Exercise API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "61009745",
+    "_collection_link": "https://go.postman.co/collection/61009745-bec96b33-79d5-4b37-be13-5a4366f0eb50?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Liste des produits",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Le statut HTTP est 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"La réponse arrive en moins de 3 secondes\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+              "});",
+              "",
+              "pm.test(\"La liste de produits n'est pas vide\", function () {",
+              "    const donnees = pm.response.json();",
+              "    pm.expect(donnees.responseCode).to.eql(200);",
+              "    pm.expect(donnees.products).to.be.an(\"array\").that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://automationexercise.com/api/productsList",
+          "protocol": "https",
+          "host": [
+            "automationexercise",
+            "com"
+          ],
+          "path": [
+            "api",
+            "productsList"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Recherche de produit",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Le statut HTTP est 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Le responseCode du site est 200\", function () {",
+              "    const donnees = pm.response.json();",
+              "    pm.expect(donnees.responseCode).to.eql(200);",
+              "});",
+              "",
+              "pm.test(\"La recherche renvoie au moins un produit\", function () {",
+              "    const donnees = pm.response.json();",
+              "    pm.expect(donnees.products).to.be.an(\"array\").that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "search_product",
+              "value": "tshirt",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://automationexercise.com/api/searchProduct",
+          "protocol": "https",
+          "host": [
+            "automationexercise",
+            "com"
+          ],
+          "path": [
+            "api",
+            "searchProduct"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Connexion valide",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Le statut HTTP est 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Le responseCode du site est 200\", function () {",
+              "    const donnees = pm.response.json();",
+              "    pm.expect(donnees.responseCode).to.eql(200);",
+              "});",
+              "",
+              "pm.test(\"Le message confirme que l'utilisateur existe\", function () {",
+              "    const donnees = pm.response.json();",
+              "    pm.expect(donnees.message).to.eql(\"User exists!\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "email",
+              "value": "qa.demo.souhir2026@example.com",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "123456789",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://automationexercise.com/api/verifyLogin",
+          "protocol": "https",
+          "host": [
+            "automationexercise",
+            "com"
+          ],
+          "path": [
+            "api",
+            "verifyLogin"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Connexion sans email",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Le responseCode du site est 400\", function () {",
+              "    const donnees = pm.response.json();",
+              "    pm.expect(donnees.responseCode).to.eql(400);",
+              "});",
+              "",
+              "pm.test(\"Le message signale un paramètre manquant\", function () {",
+              "    const donnees = pm.response.json();",
+              "    pm.expect(donnees.message).to.include(\"missing\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "email",
+              "value": "qa.demo.souhir2026@example.com",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "password",
+              "value": "123456789",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://automationexercise.com/api/verifyLogin",
+          "protocol": "https",
+          "host": [
+            "automationexercise",
+            "com"
+          ],
+          "path": [
+            "api",
+            "verifyLogin"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Connexion avec mauvais mot de passe",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Le responseCode du site est 404\", function () {",
+              "    const donnees = pm.response.json();",
+              "    pm.expect(donnees.responseCode).to.eql(404);",
+              "});",
+              "",
+              "pm.test(\"Le message indique que l'utilisateur est introuvable\", function () {",
+              "    const donnees = pm.response.json();",
+              "    pm.expect(donnees.message).to.eql(\"User not found!\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "email",
+              "value": "qa.demo.souhir2026@example.com",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "mauvais123",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://automationexercise.com/api/verifyLogin",
+          "protocol": "https",
+          "host": [
+            "automationexercise",
+            "com"
+          ],
+          "path": [
+            "api",
+            "verifyLogin"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Liste des marques",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Le statut HTTP est 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Le responseCode du site est 200\", function () {",
+              "    const donnees = pm.response.json();",
+              "    pm.expect(donnees.responseCode).to.eql(200);",
+              "});",
+              "",
+              "pm.test(\"La liste de marques n'est pas vide\", function () {",
+              "    const donnees = pm.response.json();",
+              "    pm.expect(donnees.brands).to.be.an(\"array\").that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://automationexercise.com/api/brandsList",
+          "protocol": "https",
+          "host": [
+            "automationexercise",
+            "com"
+          ],
+          "path": [
+            "api",
+            "brandsList"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Recherche sans paramètre",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Le responseCode du site est 400\", function () {",
+              "    const donnees = pm.response.json();",
+              "    pm.expect(donnees.responseCode).to.eql(400);",
+              "});",
+              "",
+              "pm.test(\"Le message signale un paramètre manquant\", function () {",
+              "    const donnees = pm.response.json();",
+              "    pm.expect(donnees.message).to.include(\"missing\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Liste des produits avec POST",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Le responseCode du site est 405\", function () {",
+              "    const donnees = pm.response.json();",
+              "    pm.expect(donnees.responseCode).to.eql(405);",
+              "});",
+              "",
+              "pm.test(\"Le message indique que la méthode n'est pas supportée\", function () {",
+              "    const donnees = pm.response.json();",
+              "    pm.expect(donnees.message).to.include(\"not supported\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://automationexercise.com/api/productsList",
+          "protocol": "https",
+          "host": [
+            "automationexercise",
+            "com"
+          ],
+          "path": [
+            "api",
+            "productsList"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
