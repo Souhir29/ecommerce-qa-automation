@@ -19,6 +19,14 @@ pipeline {
             }
         }
 
+        stage('Tests API (Postman)') {
+            steps {
+                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                    bat 'npx --yes newman run "postman/Automation Exercise API.postman_collection.json" --reporters cli,junit --reporter-junit-export newman-results/junit.xml'
+                }
+            }
+        }
+
         stage('Tests Playwright (code)') {
             environment {
                 PLAYWRIGHT_HTML_REPORT = 'playwright-report-code'
@@ -45,7 +53,8 @@ pipeline {
 
     post {
         always {
-            archiveArtifacts artifacts: 'playwright-report-*/**', allowEmptyArchive: true
+            junit allowEmptyResults: true, testResults: 'newman-results/*.xml'
+            archiveArtifacts artifacts: 'playwright-report-*/**, newman-results/**', allowEmptyArchive: true
         }
     }
 }

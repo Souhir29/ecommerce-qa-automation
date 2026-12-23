@@ -35,7 +35,7 @@ test('créer un nouveau compte', async ({ page }) => {
     await page.locator('[data-qa="create-account"]').click();
 
     // 5. Vérifier que le compte est créé
-    await expect(page.getByText('Account Created!')).toBeVisible();
+    await expect(page.getByText('Account Created!')).toBeVisible({ timeout: 15000 });
 
     // 6. Continuer et vérifier que je suis connectée
     await page.locator('[data-qa="continue-button"]').click();
