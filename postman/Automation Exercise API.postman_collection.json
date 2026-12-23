@@ -338,7 +338,16 @@
         "method": "POST",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "https://automationexercise.com/api/searchProduct",
+          "protocol": "https",
+          "host": [
+            "automationexercise",
+            "com"
+          ],
+          "path": [
+            "api",
+            "searchProduct"
+          ]
         }
       },
       "response": []
